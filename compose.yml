@@ -1,0 +1,39 @@
+name: majda-tp4
+services:
+  postgres:
+    image: postgres:17.6
+    environment:
+      POSTGRES_DB: cqrs
+      POSTGRES_USER: majda
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/prepare.py}
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U majda -d cqrs"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+  axonserver:
+    image: docker.axoniq.io/axoniq/axonserver:2024.2.4
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xms128m -Xmx384m
+    ports: ["127.0.0.1:8024:8024", "127.0.0.1:8124:8124"]
+    volumes: ["axondata:/axonserver/data", "axonevents:/axonserver/events"]
+    mem_limit: 768m
+  pgadmin:
+    image: dpage/pgadmin4:8.13
+    environment:
+      PGADMIN_DEFAULT_EMAIL: majda@example.test
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Run scripts/prepare.py}
+    ports: ["127.0.0.1:5054:80"]
+    volumes: ["pgadmin-data:/var/lib/pgadmin", "./.runtime/servers.json:/pgadmin4/servers.json:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 384m
+volumes:
+  pgdata:
+  axondata:
+  axonevents:
+  pgadmin-data:
