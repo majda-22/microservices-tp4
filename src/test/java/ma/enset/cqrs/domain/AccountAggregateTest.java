@@ -1,0 +1,13 @@
+package ma.enset.cqrs.domain;
+import org.junit.jupiter.api.*;import org.axonframework.test.aggregate.AggregateTestFixture;import java.time.*;import java.math.BigDecimal;import ma.enset.cqrs.domain.Commands.*;import ma.enset.cqrs.domain.Events.*;
+class AccountAggregateTest {
+ private AggregateTestFixture<AccountAggregate> fixture;private static final Instant NOW=Instant.parse("2026-11-13T09:00:00Z");private static BigDecimal amount(String s){return new BigDecimal(s);}
+ @BeforeEach void setup(){fixture=new AggregateTestFixture<>(AccountAggregate.class);fixture.registerInjectableResource(Clock.fixed(NOW,ZoneOffset.UTC));}
+ @Test void createsAndActivates(){fixture.givenNoPriorActivity().when(new AddAccountCommand("a1",amount("1000.00"),"MAD")).expectSuccessfulHandlerExecution().expectEvents(new AccountCreatedEvent("a1",amount("1000.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW));}
+ @Test void rejectsNegativeOpening(){fixture.givenNoPriorActivity().when(new AddAccountCommand("a1",amount("-1.00"),"MAD")).expectException(IllegalArgumentException.class).expectNoEvents();}
+ @Test void creditsActiveAccount(){fixture.given(new AccountCreatedEvent("a1",amount("1000.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW)).when(new CreditAccountCommand("a1",amount("250.00"))).expectSuccessfulHandlerExecution().expectEvents(new AccountCreditedEvent("a1",amount("250.00"),NOW));}
+ @Test void rejectsOverdraft(){fixture.given(new AccountCreatedEvent("a1",amount("1000.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW)).when(new DebitAccountCommand("a1",amount("1000.01"))).expectException(IllegalArgumentException.class).expectNoEvents();}
+ @Test void rejectsDebitOnSuspendedAccount(){fixture.given(new AccountCreatedEvent("a1",amount("1000.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW),new AccountStatusUpdatedEvent("a1",AccountStatus.SUSPENDED,NOW)).when(new DebitAccountCommand("a1",amount("1.00"))).expectException(IllegalStateException.class).expectNoEvents();}
+ @Test void debitsAfterReplayingEarlierCredit(){fixture.given(new AccountCreatedEvent("a1",amount("100.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW),new AccountCreditedEvent("a1",amount("250.00"),NOW)).when(new DebitAccountCommand("a1",amount("300.00"))).expectSuccessfulHandlerExecution().expectEvents(new AccountDebitedEvent("a1",amount("300.00"),NOW));}
+ @Test void reactivatesSuspendedAccount(){fixture.given(new AccountCreatedEvent("a1",amount("1000.00"),"MAD",NOW),new AccountActivatedEvent("a1",NOW),new AccountStatusUpdatedEvent("a1",AccountStatus.SUSPENDED,NOW)).when(new UpdateAccountStatusCommand("a1",AccountStatus.ACTIVATED)).expectSuccessfulHandlerExecution().expectEvents(new AccountStatusUpdatedEvent("a1",AccountStatus.ACTIVATED,NOW));}
+}
