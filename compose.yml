@@ -25,7 +25,7 @@ services:
   pgadmin:
     image: dpage/pgadmin4:8.13
     environment:
-      PGADMIN_DEFAULT_EMAIL: majda@example.test
+      PGADMIN_DEFAULT_EMAIL: majda@example.com
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Run scripts/prepare.py}
     ports: ["127.0.0.1:5054:80"]
     volumes: ["pgadmin-data:/var/lib/pgadmin", "./.runtime/servers.json:/pgadmin4/servers.json:ro"]

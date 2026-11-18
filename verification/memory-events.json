@@ -1,0 +1,79 @@
+[
+  {
+    "sequence": 0,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountCreatedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "initialBalance": 1000,
+      "currency": "MAD",
+      "at": "2026-12-12T15:49:35.060226790Z"
+    },
+    "timestamp": "2026-12-12T15:49:35.063Z"
+  },
+  {
+    "sequence": 1,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountActivatedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "at": "2026-12-12T15:49:35.060452927Z"
+    },
+    "timestamp": "2026-12-12T15:49:35.068Z"
+  },
+  {
+    "sequence": 2,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountCreditedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "amount": 250,
+      "at": "2026-12-12T15:49:37.362954167Z"
+    },
+    "timestamp": "2026-12-12T15:49:37.363Z"
+  },
+  {
+    "sequence": 3,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountDebitedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "amount": 100,
+      "at": "2026-12-12T15:49:37.379477728Z"
+    },
+    "timestamp": "2026-12-12T15:49:37.379Z"
+  },
+  {
+    "sequence": 4,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountStatusUpdatedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "status": "SUSPENDED",
+      "at": "2026-12-12T15:49:39.469797430Z"
+    },
+    "timestamp": "2026-12-12T15:49:39.469Z"
+  },
+  {
+    "sequence": 5,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountStatusUpdatedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "status": "ACTIVATED",
+      "at": "2026-12-12T15:49:41.581565122Z"
+    },
+    "timestamp": "2026-12-12T15:49:41.581Z"
+  },
+  {
+    "sequence": 6,
+    "aggregateId": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+    "eventType": "AccountCreditedEvent",
+    "payload": {
+      "id": "b73bc18b-5ae2-4c55-9f49-5444a312fd39",
+      "amount": 25,
+      "at": "2026-12-12T15:49:43.737207819Z"
+    },
+    "timestamp": "2026-12-12T15:49:43.737Z"
+  }
+]

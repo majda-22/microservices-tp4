@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ma.enset.cqrs.domain.AccountAggregateTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.817 s -- in ma.enset.cqrs.domain.AccountAggregateTest

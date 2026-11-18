@@ -1,0 +1,10 @@
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ bank-cqrs ---
+[INFO] Replacing main artifact /home/majdaal/Downloads/TPs/TP4/output/target/bank-cqrs-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/majdaal/Downloads/TPs/TP4/output/target/bank-cqrs-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.290 s
+[INFO] Finished at: 2026-12-12T15:49:00Z
+[INFO] ------------------------------------------------------------------------

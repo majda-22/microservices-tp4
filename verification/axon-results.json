@@ -1,0 +1,163 @@
+{
+  "verified_at_utc": "2026-12-12T15:50:29Z",
+  "checks": [
+    {
+      "test": "Account command accepted",
+      "result": "PASS",
+      "detail": {
+        "id": "9239b016-6862-4965-943a-50f13eca42e1",
+        "accepted": true
+      }
+    },
+    {
+      "test": "Created account projected and activated",
+      "result": "PASS"
+    },
+    {
+      "test": "Typed account list crosses QueryGateway",
+      "result": "PASS"
+    },
+    {
+      "test": "Credit command accepted",
+      "result": "PASS"
+    },
+    {
+      "test": "Debit command accepted",
+      "result": "PASS"
+    },
+    {
+      "test": "Credit and debit projected with exact balance",
+      "result": "PASS",
+      "detail": {
+        "account": {
+          "id": "9239b016-6862-4965-943a-50f13eca42e1",
+          "balance": 1150.0,
+          "currency": "MAD",
+          "status": "ACTIVATED"
+        },
+        "operations": [
+          {
+            "id": "f3e8ea36-cdeb-4d65-9948-4e1b604a9eda",
+            "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+            "type": "CREDIT",
+            "amount": 250.0,
+            "balanceAfter": 1250.0,
+            "createdAt": "2026-12-12T15:50:20.062961Z"
+          },
+          {
+            "id": "7a674cf5-354d-4e8a-88fa-7bc378d10e16",
+            "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+            "type": "DEBIT",
+            "amount": 100.0,
+            "balanceAfter": 1150.0,
+            "createdAt": "2026-12-12T15:50:20.140567Z"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Event Store contains ordered creation activation and operations",
+      "result": "PASS"
+    },
+    {
+      "test": "Overdraft rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "Rejected command persists no event",
+      "result": "PASS"
+    },
+    {
+      "test": "Suspension command accepted",
+      "result": "PASS"
+    },
+    {
+      "test": "Suspended account rejects credit",
+      "result": "PASS"
+    },
+    {
+      "test": "Reactivation accepted",
+      "result": "PASS"
+    },
+    {
+      "test": "Credit while SSE subscription is open",
+      "result": "PASS"
+    },
+    {
+      "test": "QueryUpdateEmitter delivers a new operation through SSE",
+      "result": "PASS",
+      "detail": [
+        {
+          "id": "04e15a13-e380-4e84-9198-39190342497f",
+          "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+          "type": "CREDIT",
+          "amount": 25,
+          "balanceAfter": 1175.0,
+          "createdAt": "2026-12-12T15:50:23.299373258Z"
+        }
+      ]
+    },
+    {
+      "test": "Projection reset and replay accepted",
+      "result": "PASS",
+      "detail": {
+        "processor": "accounts",
+        "accepted": true
+      }
+    },
+    {
+      "test": "Replay reconstructs balance and operation history",
+      "result": "PASS",
+      "detail": {
+        "account": {
+          "id": "9239b016-6862-4965-943a-50f13eca42e1",
+          "balance": 1175.0,
+          "currency": "MAD",
+          "status": "ACTIVATED"
+        },
+        "operations": [
+          {
+            "id": "f3e8ea36-cdeb-4d65-9948-4e1b604a9eda",
+            "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+            "type": "CREDIT",
+            "amount": 250.0,
+            "balanceAfter": 1250.0,
+            "createdAt": "2026-12-12T15:50:20.062961Z"
+          },
+          {
+            "id": "7a674cf5-354d-4e8a-88fa-7bc378d10e16",
+            "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+            "type": "DEBIT",
+            "amount": 100.0,
+            "balanceAfter": 1150.0,
+            "createdAt": "2026-12-12T15:50:20.140567Z"
+          },
+          {
+            "id": "04e15a13-e380-4e84-9198-39190342497f",
+            "accountId": "9239b016-6862-4965-943a-50f13eca42e1",
+            "type": "CREDIT",
+            "amount": 25.0,
+            "balanceAfter": 1175.0,
+            "createdAt": "2026-12-12T15:50:23.299373Z"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Replay leaves seven source events unchanged",
+      "result": "PASS"
+    },
+    {
+      "test": "Missing account returns 404",
+      "result": "PASS"
+    },
+    {
+      "test": "Nonpositive amount rejected at API boundary",
+      "result": "PASS"
+    },
+    {
+      "test": "OpenAPI exposes command and query sides",
+      "result": "PASS"
+    }
+  ]
+}
