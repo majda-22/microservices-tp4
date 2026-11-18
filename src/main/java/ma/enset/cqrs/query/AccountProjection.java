@@ -1,5 +1,5 @@
 package ma.enset.cqrs.query;
-import org.springframework.stereotype.Component;import org.springframework.transaction.annotation.Transactional;import org.axonframework.eventhandling.*;import org.axonframework.queryhandling.QueryUpdateEmitter;import java.math.BigDecimal;import java.time.Instant;import ma.enset.cqrs.domain.*;import ma.enset.cqrs.domain.Events.*;import ma.enset.cqrs.query.Queries.*;import ma.enset.cqrs.query.Views.*;
+import org.springframework.stereotype.Component;import org.axonframework.config.ProcessingGroup;import org.springframework.transaction.annotation.Transactional;import org.axonframework.eventhandling.*;import org.axonframework.queryhandling.QueryUpdateEmitter;import java.math.BigDecimal;import java.time.Instant;import ma.enset.cqrs.domain.*;import ma.enset.cqrs.domain.Events.*;import ma.enset.cqrs.query.Queries.*;import ma.enset.cqrs.query.Views.*;
 @Component @ProcessingGroup("accounts") @Transactional public class AccountProjection {
  private final AccountRepository accounts;private final OperationRepository operations;private final QueryUpdateEmitter updates;
  public AccountProjection(AccountRepository a,OperationRepository o,QueryUpdateEmitter u){accounts=a;operations=o;updates=u;}
